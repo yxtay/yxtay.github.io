@@ -1,0 +1,30 @@
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+    commit-message:
+      prefix: chore(npm)
+    open-pull-requests-limit: 5
+    groups:
+      npm:
+        update-types: [minor, patch]
+    ignore:
+      # Dependabot resolves these two transitive pins, concludes a security update
+      # is impossible, and fails the whole job (13 errors -> 2 after the
+      # resolutions work). Both are false positives: 1.30.1 and 3.1.5 are the
+      # versions our own `yarn npm audit` reports as clean, and the fix Dependabot
+      # demands is a major bump across a package boundary the advisory data does
+      # not require.
+      #
+      # Scoped to semver-major on purpose. These are transitive pins we do not
+      # control; ignoring the packages outright would also mute a genuine future
+      # advisory, whereas ignoring only the major-version chase leaves minor and
+      # patch security updates flowing.
+      - dependency-name: '@opentelemetry/core'
+        update-types: ['version-update:semver-major']
+      - dependency-name: 'minimatch'
+        update-types: ['version-update:semver-major']

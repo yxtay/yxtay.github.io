@@ -76,9 +76,6 @@
   },
   "packageManager": "yarn@3.6.1",
   "resolutions": {
-    "esbuild": "0.28.2",
-    "brace-expansion": "^5.1.2",
-    "picomatch": "^4.0.7",
     "postcss": "^8.5.34",
     "postcss-selector-parser": "^6.1.5",
     "tar": "^8.0.2",
@@ -86,15 +83,8 @@
     "uuid": "^11.1.1",
     "katex": "^0.19.1",
     "zod": "^4.6.7",
-    "ws": "^7.5.14",
     "glob": "^14.0.6",
-    "ajv": "^6.14.0",
-    "cross-spawn": "^7.1.0",
-    "js-yaml@^4": "^4.3.2",
     "js-yaml@4.1.0": "^4.3.2",
-    "@opentelemetry/propagator-jaeger": "2.9.0",
-    "@opentelemetry/propagator-jaeger/@opentelemetry/core": "^2.8.0",
-    "minimatch@^9": "^9.0.9",
-    "minimatch@^10": "^10.2.6"
+    "@opentelemetry/propagator-jaeger": "2.9.0"
   }
 }

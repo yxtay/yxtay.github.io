@@ -1,0 +1,136 @@
+---
+title: When your dependency bot silently stops working
+date: '2026-12-04'
+tags:
+  - dependency-management
+  - github-actions
+  - debugging
+  - maintenance
+summary: Dependabot reported thirteen errors a day for weeks and I read none of them. What looks like neglect is usually a bot that cannot act, and the fix lives in a file nobody reads.
+---
+
+My personal blog had not received a dependency update in weeks. Not because I ignored
+the pull requests — there were none. I had assumed the usual failure mode, that I was
+behind on review, and the backlog was mine to clear.
+
+It wasn't. The bot had been failing every four hours, and each failure was in a
+workflow named after a package list I had learned to scroll past.
+
+## The failure that looks like success
+
+GitHub's Dependabot runs a job per configured ecosystem. When it cannot construct an
+update, the run completes as `failure` and records a structured error. Nothing surfaces
+in the repository: no pull request, no issue, no notification unless you have
+configured one. The only artifacts are a red mark in the Actions tab and a log behind
+a link that says _write access to the repository is required to view the log_.
+
+So the observable state was "no pull requests," which is indistinguishable from "nothing
+to update." A silent bot and a healthy repository look identical from the outside.
+
+The first useful move was not reading code. It was listing run outcomes:
+
+```sh
+gh run list -R me/my-site --limit 20 \
+  --json name,conclusion,createdAt \
+  --jq '.[] | "\(.conclusion) \(.name)"'
+```
+
+Eight failures out of twenty, all from the same generator. That single query changed
+the question from "why am I behind" to "why can't it build an update."
+
+## Read the error, not the log
+
+Forty minutes of log is mostly registry traffic. The part that matters is a table at the
+end, and it is worth filtering for rather than reading:
+
+```sh
+gh run view <run-id> -R me/my-site --log \
+  | grep -vE 'proxy \|' \
+  | sed -n '/Errors/,$p'
+```
+
+That produced thirteen entries of the same type, `security_update_not_possible`, each
+naming a package, the newest version it could reach, the oldest version that is not
+vulnerable, and — most usefully — _why_ it could not go further. The reasons were all
+the same shape:
+
+> `contentlayer2@0.5.8` requires `js-yaml@4.1.0`
+
+My packages were not outdated. They were **pinned from above**. A build tool declared an
+exact dependency, and the patched version of that dependency lived outside the exact
+range. Dependabot updates what manifests declare. It cannot reach past a pin that a
+dependency installed, because doing so would violate that dependency's own contract.
+It correctly refuses, and then reports that it refused, forever.
+
+This is the distinction that took me too long to see: **a bot that cannot act is not a
+bot that chose not to act.** Diagnosing the first as the second wastes weeks.
+
+## The fix is an override, and it is genuinely risky
+
+For a Yarn project the hook is `resolutions` in `package.json`. Other ecosystems have
+equivalents — `overrides` in npm, `[tool.poetry.dependencies]` pins in Poetry, a
+constraints file in pip. All of them do the same thing: force a nested dependency to a
+version its parent did not ask for. All of them can break the parent.
+
+The first attempt was a blanket override per package, which is the obvious move and was
+wrong three separate times:
+
+| Override                                 | Failure                                                             | Why                                                                                                                                  |
+| ---------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| bare `js-yaml`                           | every `.mdx` file failed, six documents, `yaml.safeLoad is removed` | the build tool required exactly `4.1.0`; the override had to be scoped to that exact range                                           |
+| the whole `@opentelemetry` family to 2.x | `does not provide an export named 'Resource'`                       | one transitive package imports a class the 2.x line removed; only the vulnerable package needed pinning, with a nested core override |
+| all `minimatch` to 11                    | `next lint` died, `no export named 'default'`                       | three majors coexist in the tree for three consumers; a per-major override was required                                              |
+
+Each of these produced a _plausible_ configuration that passed installation and failed
+at a different stage — frontmatter parsing, native module load, lint startup. That is the
+characteristic risk of overrides: they shift breakage later and further from the edit.
+
+The working shape ended up scoped by consumer, not by package name alone:
+
+```json
+"resolutions": {
+  "js-yaml@4.1.0": "^4.3.2",
+  "@opentelemetry/propagator-jaeger": "2.9.0",
+  "@opentelemetry/propagator-jaeger/@opentelemetry/core": "^2.8.0",
+  "minimatch@^9": "^9.0.9",
+  "minimatch@^10": "^10.2.6"
+}
+```
+
+Reading that six months from now, the scoping is the documentation. A bare package name
+would not tell anyone which consumer the override was protecting.
+
+## What actually counts as verification
+
+`audit` returning clean proves almost nothing here, because audit only reads the lockfile.
+Overrides break at runtime, so the checks have to exercise the paths that consume the
+forced versions:
+
+1. **Audit** — is the advisory actually gone.
+2. **Build** — do all pages still prerender, with the _same count_ as before.
+3. **Lint** — does the tool that consumes the override still start.
+4. **Diff the output** — same routes, same titles, nothing silently dropped.
+
+Page count was the check that mattered. A build can exit zero having dropped a route; on
+a static site that is a dead link, not a build error. Twenty-two pages before and after
+is the only evidence that the override changed the dependency graph and nothing else.
+
+## The part that generalises
+
+Three things carried over beyond this one repository.
+
+**Absence of output is not evidence of health.** A generator that produces nothing looks
+exactly like a generator with nothing to do. If a process is supposed to create artifacts
+periodically, its _runs_ are the signal, not its artifacts.
+
+**Read red marks in Actions the way you read a failing test.** They are cheap to check
+and easy to normalise into background noise. Mine had been red for weeks across four
+workflows before I looked, because `failure` next to a workflow with thirty package
+names in it reads as someone else's problem.
+
+**Scoped overrides need scoped verification.** The failure modes followed the consumers,
+not the packages, so the checks had to follow the consumers too. Three green checks that
+all read the lockfile would have missed all three failures I hit.
+
+None of this was hard. It was unread — a distinction worth keeping in mind the next time
+something looks like it stopped being maintained.

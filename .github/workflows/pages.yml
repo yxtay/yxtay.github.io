@@ -15,8 +15,10 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  # PaperMod needs >= 0.158.0; the runner image ships an older Hugo.
-  HUGO_VERSION: "0.171.0"
+  # Single source of truth: the HUGO_VERSION repository variable
+  # (Settings -> Secrets and variables -> Actions -> Variables).
+  # The runner image ships an older Hugo; PaperMod needs >= 0.158.0.
+  HUGO_VERSION: ${{ vars.HUGO_VERSION }}
 
 jobs:
   build:

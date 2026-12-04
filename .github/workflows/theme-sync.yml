@@ -1,0 +1,40 @@
+name: Sync PaperMod theme
+
+# Upstream tags nothing usable (last tag v8.0, Sep 2024), so this tracks master.
+# The theme is vendored in themes/PaperMod/ -- see AGENTS.md.
+on:
+  schedule:
+    - cron: "17 3 * * 1" # Mondays 03:17 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Replace vendored theme with upstream master
+        run: |
+          tmp=$(mktemp -d)
+          git clone -q --depth 1 https://github.com/adityatelange/hugo-PaperMod "$tmp"
+          rm -rf "$tmp/.git" themes/PaperMod
+          mv "$tmp" themes/PaperMod
+
+      # No diff on a quiet week -> this exits silently and opens nothing.
+      - uses: peter-evans/create-pull-request@v8
+        with:
+          branch: chore/papermod-sync
+          title: "chore: sync PaperMod theme from upstream"
+          labels: dependencies
+          body: |
+            Vendored `themes/PaperMod/` replaced with upstream `master` HEAD.
+
+            Upstream commits: https://github.com/adityatelange/hugo-PaperMod/commits/master
+
+            Customisations live in `layouts/_partials/`, outside `themes/`, and
+            `.pre-commit-config.yaml` excludes `themes/`, so this copy cannot clobber them.
+            The checks on this PR (pre-commit, Vercel, Cloudflare Pages, CodeQL) are the gate.

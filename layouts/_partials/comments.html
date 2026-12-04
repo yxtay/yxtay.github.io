@@ -1,0 +1,21 @@
+{{- /* giscus comments. Set params.giscus.* in config.yaml, or via env vars
+       HUGO_PARAMS_GISCUS_REPO / _REPOID / _CATEGORY / _CATEGORYID.
+       Renders nothing until repo + repoId are both non-empty. */ -}}
+{{- $g := site.Params.giscus -}}
+{{- if and $g $g.repo $g.repoId }}
+<script src="https://giscus.app/client.js"
+  data-repo="{{ $g.repo }}"
+  data-repo-id="{{ $g.repoId }}"
+  data-category="{{ $g.category }}"
+  data-category-id="{{ $g.categoryId }}"
+  data-mapping="{{ $g.mapping | default "pathname" }}"
+  data-strict="0"
+  data-reactions-enabled="{{ $g.reactionsEnabled | default "1" }}"
+  data-emit-metadata="0"
+  data-input-position="{{ $g.inputPosition | default "top" }}"
+  data-theme="{{ $g.theme | default "preferred_color_scheme" }}"
+  data-lang="en"
+  crossorigin="anonymous"
+  async>
+</script>
+{{- end }}

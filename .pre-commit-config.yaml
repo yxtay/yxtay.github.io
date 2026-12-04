@@ -4,6 +4,9 @@ default_install_hook_types:
 default_stages:
   - pre-commit
 
+# vendored upstream theme: keep byte-identical so updates are a plain copy
+exclude: ^themes/
+
 repos:
   - repo: https://github.com/pre-commit/pre-commit-hooks
     rev: v6.0.0

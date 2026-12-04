@@ -1,57 +1,33 @@
 # AI Agent Instructions
 
-Personal blog built with [Tailwind Nextjs Starter Blog](https://github.com/timlrx/tailwind-nextjs-starter-blog) template.
+Hugo + PaperMod personal blog. Project overview, setup, usage and post frontmatter: see
+[README.md](README.md).
 
-## Project Overview
+## Layout
 
-- **Framework**: Next.js with App Router, React, TypeScript
-- **Styling**: Tailwind CSS v4
-- **Content**: MDX blog posts via contentlayer2 in `data/blog/`, author bios in `data/authors/`
-- **Deployment**: Static export to GitHub Pages via `output: 'export'`
-- **Images**: Unoptimized for static export compatibility
-- **Comments**: Giscus (GitHub Discussions)
-- **Search**: kbar (local search)
-
-## Key Directories
-
-| Directory | Purpose |
-|-----------|---------|
-| `app/` | Next.js App Router pages and layouts |
-| `components/` | React components |
-| `layouts/` | MDX page layouts (`AuthorLayout`, `ListLayout`, `PostLayout`, `PostSimple`) |
-| `data/` | Blog posts (MDX), site metadata, nav links, projects, author info |
-| `css/` | Tailwind CSS entry point |
-| `public/` | Static assets |
-| `scripts/` | Build scripts |
+| Path | Purpose |
+|---|---|
+| `config.yaml` | Site config (giscus, nav, search, social) |
+| `content/blog/` | Posts; URLs are `/blog/<slug>/` and must not change |
+| `content/{about,archives,search}.md` | Standalone pages; `archives`/`search` are layout stubs PaperMod requires |
+| `layouts/_partials/` | Overrides for PaperMod: `comments.html` (giscus), `extend_head.html` (KaTeX) |
+| `themes/PaperMod/` | Vendored upstream theme |
 
 ## Commands
 
 ```sh
-yarn dev      # Start dev server
-yarn build    # Build (set EXPORT=1 for static export)
-yarn lint     # ESLint
-yarn analyze  # Bundle analysis (set ANALYZE=true)
+hugo server   # dev server on :1313
+hugo build    # build to public/ (gitignored)
 ```
-
-## Architecture Notes
-
-- **App Router**: Pages in `app/`, layouts in `layouts/`.
-- **contentlayer2**: Processes MDX files from `data/` directory. Config in `contentlayer.config.ts`.
-- **Static export**: Set `EXPORT=1` and `UNOPTIMIZED=1` env vars for GitHub Pages deployment.
-- **Site metadata**: `data/siteMetadata.js` holds all site config.
-- **Author info**: `data/authors/default.mdx` for about page content.
 
 ## Conventions
 
-- TypeScript codebase with `.tsx`/`.ts` files.
-- Blog posts use `.mdx` extension with YAML frontmatter.
-- Components use default exports. Named exports for utilities.
-- Follow existing code patterns.
-
-## Environment Variables
-
-Giscus comment system requires these secrets (set in GitHub repo settings):
-- `NEXT_PUBLIC_GISCUS_REPO`
-- `NEXT_PUBLIC_GISCUS_REPOSITORY_ID`
-- `NEXT_PUBLIC_GISCUS_CATEGORY`
-- `NEXT_PUBLIC_GISCUS_CATEGORY_ID`
+- Never edit `themes/PaperMod/`. Customise by adding a same-named file under `layouts/`. Update the
+  theme by copying upstream over it; `.pre-commit-config.yaml` excludes `themes/` for this reason.
+- Keep the config named `config.yaml`: Vercel only auto-detects Hugo from `config.{yaml,toml,json}`
+  containing `baseURL`.
+- `HUGO_VERSION` (>= 0.158.0, PaperMod's minimum) is pinned in three places; change them together:
+  `.github/workflows/pages.yml`, `vercel.json`, and the Cloudflare Pages build variable
+  (dashboard, Production and Preview). Hosts' bundled Hugo is too old.
+- KaTeX loads only on pages with `math: true`; giscus IDs come from env vars (see README; `GISCUS_*` on GitHub, `HUGO_PARAMS_GISCUS_*` on other hosts), never `config.yaml`; it renders nothing until they are set.
+- Commit via pre-commit hooks (gitleaks, actionlint, whitespace fixers).

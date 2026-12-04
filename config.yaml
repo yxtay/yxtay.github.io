@@ -1,0 +1,106 @@
+baseURL: "https://yxtay.github.io/"
+title: YuXuan Tay
+copyright: "© YuXuan Tay"
+theme: ["PaperMod"]
+
+enableRobotsTXT: true
+enableEmoji: true
+pygmentsUseClasses: true
+mainsections: ["blog"]
+summaryLength: 70
+timeZone: "Asia/Singapore"
+
+# Fuse.js search reads /index.json, so home must emit JSON as well as HTML/RSS.
+outputs:
+  home:
+    - HTML
+    - RSS
+    - JSON
+
+pagination:
+  pagerSize: 10
+
+defaultContentLanguage: en
+languages:
+  en:
+    label: "English"
+    weight: 1
+    taxonomies:
+      tag: tags
+    menu:
+      main:
+        - name: Blog
+          url: /blog/
+          weight: 1
+        - name: Tags
+          url: /tags/
+          weight: 2
+        - name: About
+          url: /about/
+          weight: 3
+        - name: Search
+          url: /search/
+          weight: 4
+
+params:
+  env: production
+  author: YuXuan Tay
+  description: "Thoughts on Applied Data Science and Machine Learning Engineering"
+  defaultTheme: auto
+
+  ShowReadingTime: true
+  ShowShareButtons: true
+  ShowPostNavLinks: true
+  ShowBreadCrumbs: true
+  ShowCodeCopyButtons: true
+  ShowRssButtonInSectionTermList: true
+  ShowFullTextinRSS: true
+  ShowToc: true
+  TocOpen: false
+  disableSpecial1stPost: true
+  hideSummary: false
+
+  homeInfoParams:
+    Title: "Hey, I'm YuXuan"
+    Content: Thoughts on Applied Data Science and Machine Learning Engineering.
+
+  socialIcons:
+    - name: github
+      url: "https://github.com/yxtay"
+    - name: x
+      url: "https://twitter.com/yxtay"
+    - name: facebook
+      url: "https://facebook.com/yxtay"
+    - name: linkedin
+      url: "https://www.linkedin.com/in/yxtay/"
+    - name: rss
+      url: "/index.xml"
+
+  # Comments are rendered by layouts/_partials/comments.html, which is a no-op
+  # until the IDs are supplied via HUGO_PARAMS_GISCUS_* env vars (see README).
+  comments: true
+  giscus:
+    repo: ""
+    repoId: ""
+    category: ""
+    categoryId: ""
+    mapping: pathname
+    reactionsEnabled: "1"
+    inputPosition: top
+    theme: preferred_color_scheme
+
+  # KaTeX, wired by layouts/_partials/math.html (per-page `math: true`)
+  math: false
+
+  editPost:
+    URL: "https://github.com/yxtay/yxtay.github.io/edit/main/content"
+    Text: "Edit this page"
+    appendFilePath: true
+
+markup:
+  goldmark:
+    renderer:
+      unsafe: true
+  highlight:
+    noClasses: false
+    style: monokai

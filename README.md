@@ -1,57 +1,38 @@
-# hugo-paperMod Example
+# yxtay.github.io
 
-This repository offers an example site for [hugo-PaperMod](https://github.com/adityatelange/hugo-PaperMod)
+Personal blog: thoughts on applied data science and machine learning engineering.
 
-## Install
+Built with [Hugo](https://gohugo.io/) and the [PaperMod](https://github.com/adityatelange/hugo-PaperMod) theme, deployed to GitHub Pages.
 
-Read Wiki => [hugo-PaperMod - Installation](https://github.com/adityatelange/hugo-PaperMod/wiki/Installation)
+## Requirements
 
-## Directory Tree
+- Hugo >= 0.158.0
 
+The theme is vendored in `themes/PaperMod`, so no `git submodule` or Go toolchain is needed.
+
+## Usage
+
+```bash
+hugo server      # http://localhost:1313
+hugo build       # output in public/
 ```
-.(site root)
-├── configTaxo.yml
-├── hugo.yaml
-├── content
-│   ├── archives.fr.md
-│   ├── archives.md
-│   ├── posts
-│   │   ├── emoji-support.md
-│   │   ├── markdown-syntax.fa.md
-│   │   ├── markdown-syntax.fr.md
-│   │   ├── markdown-syntax.md
-│   │   ├── math-typesetting.md
-│   │   ├── papermod
-│   │   │   ├── _index.md
-│   │   │   ├── papermod-faq.md
-│   │   │   ├── papermod-features
-│   │   │   │   ├── images
-│   │   │   │   │   ├── homeinfo.jpg
-│   │   │   │   │   ├── profile.jpg
-│   │   │   │   │   └── regular.jpg
-│   │   │   │   └── index.md
-│   │   │   ├── papermod-icons.md
-│   │   │   ├── papermod-installation.md
-│   │   │   └── papermod-variables.md
-│   │   ├── placeholder-text.md
-│   │   └── rich-content.md
-│   ├── search.fr.md
-│   ├── search.md
-│   └── tags
-├── LICENSE
-├── README.md
-├── resources
-│   └── _gen
-│       ├── assets
-│       └── images
-├── static
-│   ├── android-chrome-192x192.png
-│   ├── android-chrome-512x512.png
-│   ├── apple-touch-icon.png
-│   ├── favicon-16x16.png
-│   ├── favicon-32x32.png
-│   ├── favicon.ico
-│   └── papermod-cover.png
-└── themes
-    └── hugo-PaperMod
+
+## Writing
+
+Posts live in `content/blog/`:
+
+```yaml
+---
+title: "Post title"
+date: 2020-06-30
+tags: ["python"]
+description: "One-line summary used for listings and social cards."
+---
 ```
+
+Set `math: true` in a post's frontmatter to load KaTeX on that page.
+
+## Comments
+
+Comments use [giscus](https://giscus.app/) and are configured in `hugo.yml` under
+`params.giscus`. The widget renders nothing until `repo` and `repoId` are filled in.

@@ -34,5 +34,5 @@ Set `math: true` in a post's frontmatter to load KaTeX on that page.
 
 ## Comments
 
-Comments use [giscus](https://giscus.app/) and are configured in `hugo.yml` under
+Comments use [giscus](https://giscus.app/) and are configured in `config.yaml` under
 `params.giscus`. The widget renders nothing until `repo` and `repoId` are filled in.

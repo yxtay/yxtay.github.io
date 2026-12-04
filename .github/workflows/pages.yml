@@ -39,9 +39,9 @@ jobs:
       - name: Build
         env:
           HUGO_PARAMS_GISCUS_REPO: ${{ vars.GISCUS_REPO }}
-          HUGO_PARAMS_GISCUS_REPOID: ${{ vars.GISCUS_REPOID }}
+          HUGO_PARAMS_GISCUS_REPOID: ${{ vars.GISCUS_REPO_ID }}
           HUGO_PARAMS_GISCUS_CATEGORY: ${{ vars.GISCUS_CATEGORY }}
-          HUGO_PARAMS_GISCUS_CATEGORYID: ${{ vars.GISCUS_CATEGORYID }}
+          HUGO_PARAMS_GISCUS_CATEGORYID: ${{ vars.GISCUS_CATEGORY_ID }}
         run: hugo build --gc --minify
 
       - uses: actions/upload-pages-artifact@v3

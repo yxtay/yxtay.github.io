@@ -77,13 +77,13 @@ params:
       url: "/index.xml"
 
   # Comments are rendered by layouts/_partials/comments.html, which is a no-op
-  # until the IDs are supplied via HUGO_PARAMS_GISCUS_* env vars (see README).
+  # until repo and repoId are set. The IDs are public (they appear in page HTML), not secrets.
   comments: true
   giscus:
-    repo: ""
-    repoId: ""
-    category: ""
-    categoryId: ""
+    repo: yxtay/yxtay.github.io
+    repoId: MDEwOlJlcG9zaXRvcnkyNjY5NjA0NzI=
+    category: Announcements
+    categoryId: DIC_kwDOD-l-WM4CTR5N
     mapping: pathname
     reactionsEnabled: "1"
     inputPosition: top

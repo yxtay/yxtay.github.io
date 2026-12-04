@@ -1,5 +1,4 @@
-{{- /* giscus comments. Set params.giscus.* in config.yaml, or via env vars
-       HUGO_PARAMS_GISCUS_REPO / _REPOID / _CATEGORY / _CATEGORYID.
+{{- /* giscus comments. Set params.giscus.* in config.yaml.
        Renders nothing until repo + repoId are both non-empty. */ -}}
 {{- $g := site.Params.giscus -}}
 {{- if and $g $g.repo $g.repoId }}

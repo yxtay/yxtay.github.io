@@ -77,7 +77,7 @@ params:
       url: "/index.xml"
 
   # Comments are rendered by layouts/_partials/comments.html, which is a no-op
-  # until the giscus IDs below are filled in.
+  # until the IDs are supplied via HUGO_PARAMS_GISCUS_* env vars (see README).
   comments: true
   giscus:
     repo: ""

@@ -29,5 +29,5 @@ hugo build    # build to public/ (gitignored)
 - `HUGO_VERSION` (>= 0.158.0, PaperMod's minimum) is pinned in three places; change them together:
   `.github/workflows/pages.yml`, `vercel.json`, and the Cloudflare Pages build variable
   (dashboard, Production and Preview). Hosts' bundled Hugo is too old.
-- KaTeX loads only on pages with `math: true`; giscus renders nothing until its IDs are set.
+- KaTeX loads only on pages with `math: true`; giscus IDs come from `HUGO_PARAMS_GISCUS_*` env vars (see README), never `config.yaml`; it renders nothing until they are set.
 - Commit via pre-commit hooks (gitleaks, actionlint, whitespace fixers).

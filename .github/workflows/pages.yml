@@ -35,6 +35,11 @@ jobs:
           hugo version
 
       - name: Build
+        env:
+          HUGO_PARAMS_GISCUS_REPO: ${{ secrets.NEXT_PUBLIC_GISCUS_REPO }}
+          HUGO_PARAMS_GISCUS_REPOID: ${{ secrets.NEXT_PUBLIC_GISCUS_REPOSITORY_ID }}
+          HUGO_PARAMS_GISCUS_CATEGORY: ${{ secrets.NEXT_PUBLIC_GISCUS_CATEGORY }}
+          HUGO_PARAMS_GISCUS_CATEGORYID: ${{ secrets.NEXT_PUBLIC_GISCUS_CATEGORY_ID }}
         run: hugo build --gc --minify
 
       - uses: actions/upload-pages-artifact@v3

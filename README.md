@@ -44,6 +44,7 @@ are set. IDs come from environment variables, not `config.yaml`:
 | `HUGO_PARAMS_GISCUS_CATEGORY` | `data-category` |
 | `HUGO_PARAMS_GISCUS_CATEGORYID` | `data-category-id` |
 
-GitHub Pages: set them as variables (they are public, not secrets) on the `github-pages`
-environment; `pages.yml` reads them from there. `REPOID` is the base64 node ID and ends in `=`.
-Vercel and Cloudflare Pages need the same variables set in their dashboards.
+GitHub Pages: set `GISCUS_REPO`, `GISCUS_REPOID`, `GISCUS_CATEGORY` and `GISCUS_CATEGORYID` as variables
+(public values, not secrets) on the `github-pages` environment; `pages.yml` maps them to the
+`HUGO_PARAMS_*` names above. `REPOID` is the base64 node ID and ends in `=`. Vercel and Cloudflare
+Pages build with Hugo directly, so set the full `HUGO_PARAMS_GISCUS_*` names in their dashboards.

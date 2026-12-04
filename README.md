@@ -34,17 +34,7 @@ Set `math: true` in a post's frontmatter to load KaTeX on that page.
 
 ## Comments
 
-Comments use [giscus](https://giscus.app/). The widget renders nothing until `repo` and `repoId`
-are set. IDs come from environment variables, not `config.yaml`:
-
-| Variable | giscus value |
-|---|---|
-| `HUGO_PARAMS_GISCUS_REPO` | `data-repo` |
-| `HUGO_PARAMS_GISCUS_REPOID` | `data-repo-id` |
-| `HUGO_PARAMS_GISCUS_CATEGORY` | `data-category` |
-| `HUGO_PARAMS_GISCUS_CATEGORYID` | `data-category-id` |
-
-GitHub Pages: set `GISCUS_REPO`, `GISCUS_REPO_ID`, `GISCUS_CATEGORY` and `GISCUS_CATEGORY_ID` as variables
-(public values, not secrets) on the `github-pages` environment; `pages.yml` maps them to the
-`HUGO_PARAMS_*` names above. `REPOID` is the base64 node ID and ends in `=`. Vercel and Cloudflare
-Pages build with Hugo directly, so set the full `HUGO_PARAMS_GISCUS_*` names in their dashboards.
+Comments use [giscus](https://giscus.app/), configured under `params.giscus` in `config.yaml`.
+The widget renders nothing until `repo` and `repoId` are set. The IDs are public (they appear in
+page HTML), so they live in the config rather than in env vars or secrets. `repoId` is base64 and
+ends in `=`. The giscus GitHub App must be installed on the repo.

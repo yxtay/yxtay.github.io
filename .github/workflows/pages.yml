@@ -21,7 +21,6 @@ env:
 jobs:
   build:
     runs-on: ubuntu-latest
-    # giscus IDs are variables on this environment; they are public, not secrets
     environment: github-pages
     steps:
       - uses: actions/checkout@v4
@@ -37,11 +36,6 @@ jobs:
           hugo version
 
       - name: Build
-        env:
-          HUGO_PARAMS_GISCUS_REPO: ${{ vars.GISCUS_REPO }}
-          HUGO_PARAMS_GISCUS_REPOID: ${{ vars.GISCUS_REPO_ID }}
-          HUGO_PARAMS_GISCUS_CATEGORY: ${{ vars.GISCUS_CATEGORY }}
-          HUGO_PARAMS_GISCUS_CATEGORYID: ${{ vars.GISCUS_CATEGORY_ID }}
         run: hugo build --gc --minify
 
       - uses: actions/upload-pages-artifact@v3

@@ -1,88 +1,57 @@
-# YuXuan Tay's Blog
+# hugo-paperMod Example
 
-Personal blog built with [Tailwind Nextjs Starter Blog](https://github.com/timlrx/tailwind-nextjs-starter-blog) v2.4.0.
+This repository offers an example site for [hugo-PaperMod](https://github.com/adityatelange/hugo-PaperMod)
 
-- **Framework**: Next.js (App Router), React 19, TypeScript
-- **Styling**: Tailwind CSS v4
-- **Content**: MDX via [Contentlayer](https://www.contentlayer.dev/)
-- **Deployment**: Static export to GitHub Pages
+## Install
 
-## Installation
+Read Wiki => [hugo-PaperMod - Installation](https://github.com/adityatelange/hugo-PaperMod/wiki/Installation)
 
-```bash
-yarn
+## Directory Tree
+
 ```
-
-## Development
-
-```bash
-yarn dev
+.(site root)
+├── configTaxo.yml
+├── hugo.yaml
+├── content
+│   ├── archives.fr.md
+│   ├── archives.md
+│   ├── posts
+│   │   ├── emoji-support.md
+│   │   ├── markdown-syntax.fa.md
+│   │   ├── markdown-syntax.fr.md
+│   │   ├── markdown-syntax.md
+│   │   ├── math-typesetting.md
+│   │   ├── papermod
+│   │   │   ├── _index.md
+│   │   │   ├── papermod-faq.md
+│   │   │   ├── papermod-features
+│   │   │   │   ├── images
+│   │   │   │   │   ├── homeinfo.jpg
+│   │   │   │   │   ├── profile.jpg
+│   │   │   │   │   └── regular.jpg
+│   │   │   │   └── index.md
+│   │   │   ├── papermod-icons.md
+│   │   │   ├── papermod-installation.md
+│   │   │   └── papermod-variables.md
+│   │   ├── placeholder-text.md
+│   │   └── rich-content.md
+│   ├── search.fr.md
+│   ├── search.md
+│   └── tags
+├── LICENSE
+├── README.md
+├── resources
+│   └── _gen
+│       ├── assets
+│       └── images
+├── static
+│   ├── android-chrome-192x192.png
+│   ├── android-chrome-512x512.png
+│   ├── apple-touch-icon.png
+│   ├── favicon-16x16.png
+│   ├── favicon-32x32.png
+│   ├── favicon.ico
+│   └── papermod-cover.png
+└── themes
+    └── hugo-PaperMod
 ```
-
-Open [http://localhost:3000](http://localhost:3000). Pages auto-update as you edit them.
-
-## Customisation
-
-| File / Directory | Purpose |
-| --- | --- |
-| `data/siteMetadata.js` | Site info, analytics, comments, search config |
-| `data/authors/default.mdx` | Default author info (about page) |
-| `data/projectsData.ts` | Projects page data |
-| `data/headerNavLinks.ts` | Navigation links |
-| `data/logo.svg` | Site logo |
-| `data/blog/` | Blog posts (MDX) |
-| `public/static/` | Images and favicons |
-| `css/tailwind.css` | Tailwind stylesheet |
-| `css/prism.css` | Code block styles ([prism themes](https://github.com/PrismJS/prism-themes)) |
-| `contentlayer.config.ts` | Content sources and MDX plugins |
-| `components/MDXComponents.tsx` | Custom JSX components for MDX files |
-| `layouts/` | Page templates: `PostLayout`, `PostSimple`, `PostBanner`, `ListLayout`, `ListLayoutWithTags` |
-| `app/` | Next.js App Router pages |
-| `next.config.js` | Next.js config incl. Content Security Policy |
-
-## Post
-
-Content is modelled using [Contentlayer](https://www.contentlayer.dev/). See `contentlayer.config.ts` for the content schema.
-
-### Frontmatter
-
-```yaml
----
-title: 'Post Title' # required
-date: '2021-01-12' # required
-tags: ['next-js', 'tailwind', 'guide'] # optional
-lastmod: '2021-01-18' # optional
-draft: false # optional
-summary: 'A short description of the post.' # optional
-images: ['/static/images/photo.jpg'] # optional
-authors: ['default'] # optional, corresponds to files in data/authors
-layout: PostLayout # optional, corresponds to files in layouts
-canonicalUrl: https://example.com/post # optional, for SEO
----
-```
-
-## Deploy
-
-### GitHub Pages
-
-A [`pages.yml`](.github/workflows/pages.yml) workflow is provided. Select "GitHub Actions" in: `Settings > Pages > Build and deployment > Source`.
-
-### Static hosting (S3 / Firebase / etc.)
-
-```bash
-EXPORT=1 UNOPTIMIZED=1 yarn build
-```
-
-Deploy the generated `out` folder or preview locally with `npx serve out`.
-
-If deploying with a URL base path (e.g. `https://example.org/myblog`):
-
-```bash
-EXPORT=1 UNOPTIMIZED=1 BASE_PATH=/myblog yarn build
-```
-
-> **Note**: Static builds cannot use `headers()`, API routes, or server-side newsletter components.
-
-## Licence
-
-[MIT](https://github.com/timlrx/tailwind-nextjs-starter-blog/blob/main/LICENSE) © [Timothy Lin](https://www.timlrx.com)

@@ -22,8 +22,9 @@ hugo build    # build to public/ (gitignored)
 
 ## Conventions
 
-- Never edit `themes/PaperMod/`. Customise by adding a same-named file under `layouts/`. Update the
-  theme by copying upstream over it; `.pre-commit-config.yaml` excludes `themes/` for this reason.
+- Never edit `themes/PaperMod/`. Customise by adding a same-named file under `layouts/`; the theme
+  is a verbatim copy of upstream and `.pre-commit-config.yaml` excludes `themes/` for this reason.
+  `theme-sync.yml` replaces it with upstream `master` weekly and opens a PR when it differs.
 - Keep the config named `config.yaml`: Vercel only auto-detects Hugo from `config.{yaml,toml,json}`
   containing `baseURL`.
 - `HUGO_VERSION` (>= 0.158.0, PaperMod's minimum) is set per host, because no host can read

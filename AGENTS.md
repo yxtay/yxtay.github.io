@@ -12,10 +12,11 @@ Hugo + PaperMod personal blog. Project overview, setup, usage and post frontmatt
 | `content/{about,archives,search}.md` | Standalone pages; `archives`/`search` are layout stubs PaperMod requires |
 | `layouts/_partials/` | Overrides for PaperMod: `comments.html` (giscus), `extend_head.html` (KaTeX) |
 | `themes/PaperMod/` | Vendored upstream theme |
-| `templates/` | Starting points: `post.md`, `topic-card.md` |
+| `templates/` | Starting points: `post.md` |
 | `CONTRIBUTING.md` | The writing standard: topic card → draft → PR, and what counts as evidence |
-| `.github/ISSUE_TEMPLATE/topic.yml` | Blog topic form (the card schema) |
-| `.github/PULL_REQUEST_TEMPLATE.md` | PR body: evidence table, unverified list, checklist |
+| `.github/ISSUE_TEMPLATE/topic.md` | Blog topic card (markdown issue template, so `gh issue create --template "Blog topic"` works) |
+| `.github/PULL_REQUEST_TEMPLATE.md` | Default PR body (non-post changes) |
+| `.github/PULL_REQUEST_TEMPLATE/post.md` | Post PR body: evidence table, unverified list, checklist; use `gh pr create --template .github/PULL_REQUEST_TEMPLATE/post.md` |
 
 ## Commands
 

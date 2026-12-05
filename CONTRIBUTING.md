@@ -10,11 +10,11 @@ topic card (issue)  ->  approved  ->  draft (branch)  ->  PR  ->  merge = publis
 
 ## Stage 1 — topic card
 
-Open a *Blog topic* issue (`.github/ISSUE_TEMPLATE/topic.yml`). The card must state a
+Open a *Blog topic* issue (`.github/ISSUE_TEMPLATE/topic.md`). The card must state a
 **thesis**, not a subject: "SQLite's WAL reset race" is a subject, "a WAL reset race made
 corruption look like failing hardware, and the fix is a version pin" is a thesis.
 
-A card is approved when every field is filled and the thesis is falsifiable. Approval
+A card is approved when the required sections are filled and the thesis is falsifiable. Approval
 labels the issue `topic/approved`. A rejected card is closed with the reason — the reason
 is the useful artifact, because it stops the same idea being re-proposed in a month.
 
@@ -28,10 +28,10 @@ cp templates/post.md content/blog/<YYYY-MM-DD>-<slug>.md
 hugo server            # http://localhost:1313/blog/<YYYY-MM-DD>-<slug>/
 git commit -m "feat: add post <title>"
 git push -u origin feat/<slug>
-gh pr create --web       # opens the PR form with the template applied
+gh pr create --template .github/PULL_REQUEST_TEMPLATE/post.md
 ```
 
-The PR form is pre-filled from `.github/PULL_REQUEST_TEMPLATE.md`. CI builds the site and uploads it as the
+The post template is `.github/PULL_REQUEST_TEMPLATE/post.md`. CI checks the filename and frontmatter, builds the site and uploads it as the
 `site-preview` artifact — that is the reviewable object, since it is the exact output
 `main` would deploy.
 

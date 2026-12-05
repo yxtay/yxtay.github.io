@@ -41,6 +41,26 @@ jobs:
           sudo mv hugo /usr/local/bin/hugo
           hugo version
 
+      # The mechanical half of the post checklist: filename, frontmatter, no draft.
+      - name: Check posts
+        run: |
+          set -euo pipefail
+          fail=0
+          for f in content/blog/*.md; do
+            name=$(basename "$f")
+            if ! printf '%s' "$name" | grep -Eq '^[0-9]{4}-[0-9]{2}-[0-9]{2}-[a-z0-9]+(-[a-z0-9]+)*\.md$'; then
+              echo "::error file=$f::Filename must be YYYY-MM-DD-kebab-slug.md"; fail=1
+            fi
+            fm=$(awk 'NR==1&&$0!="---"{exit} NR>1&&$0=="---"{exit} NR>1{print}' "$f")
+            for k in title date tags description; do
+              printf '%s\n' "$fm" | grep -q "^$k:" || { echo "::error file=$f::Missing frontmatter '$k'"; fail=1; }
+            done
+            if printf '%s\n' "$fm" | grep -Eq '^draft:[[:space:]]*true'; then
+              echo "::error file=$f::draft: true excludes the post from the build"; fail=1
+            fi
+          done
+          exit $fail
+
       # Posts are authored with `draft: false` even inside a PR: `draft: true` is
       # excluded from the build, which would make this check vacuous. Merging is
       # the publish act; the PR is the preview.

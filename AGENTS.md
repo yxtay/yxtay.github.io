@@ -26,9 +26,7 @@ hugo build    # build to public/ (gitignored)
 
 `pages.yml` builds on every PR and pushes that build as the `site-preview` artifact —
 nothing is published from a PR. Only a push to `main` uploads the Pages artifact and
-deploys. A PR that deletes or renames a file in `content/blog/` gets an advisory notice:
-the path is the URL, so a rename leaves a 404, but URL stability is a preference here,
-not a gate.
+deploys.
 
 ## Writing
 

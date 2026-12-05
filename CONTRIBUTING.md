@@ -41,8 +41,7 @@ The PR form is pre-filled from `.github/PULL_REQUEST_TEMPLATE.md`. CI builds the
 The slug is lowercase kebab-case and the date is the publication date.
 
 URL stability is a **preference, not a constraint**: this is a low-traffic blog, so breaking
-a URL is acceptable when the new one is better. A PR that deletes or renames a post gets an
-advisory notice from CI, not a failure. If an inbound link is worth preserving, keep the old
+a URL is acceptable when the new one is better. CI does not check for it. If an inbound link is worth preserving, keep the old
 path with `url: /blog/<old-slug>/` in frontmatter instead of freezing a bad filename.
 
 ### Frontmatter

@@ -28,10 +28,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      # Full history so the renamed-post notice can diff against the merge base.
       - uses: actions/checkout@v7
         with:
-          fetch-depth: 0
           submodules: false
 
       - name: Install Hugo
@@ -42,27 +40,6 @@ jobs:
           tar xzf hugo.tar.gz hugo
           sudo mv hugo /usr/local/bin/hugo
           hugo version
-
-      # The file path is the URL, so renaming a post leaves a 404 behind. Traffic is low,
-      # so this is a NOTICE, not a gate: it flags the case and points at the one-line fix
-      # (`url:` in frontmatter keeps the old path) without blocking the PR.
-      # Only the base commit SHA is used (validated as a hex SHA), never a branch name or
-      # any other PR-supplied string, so there is no injection surface.
-      - name: Note renamed posts
-        if: github.event_name == 'pull_request'
-        env:
-          BASE_SHA: ${{ github.event.pull_request.base.sha }}
-        run: |
-          set -euo pipefail
-          if ! printf '%s' "$BASE_SHA" | grep -Eq '^[0-9a-f]{40}$'; then
-            echo "::warning::Base SHA missing or malformed; skipped the renamed-post check."
-            exit 0
-          fi
-          changed=$(git diff --name-status "$BASE_SHA"...HEAD -- content/blog | grep -E '^(D|R)' || true)
-          if [ -n "$changed" ]; then
-            echo "::notice::Post deleted or renamed. The file path is the URL, so this leaves a 404. Set 'url:' in the new post's frontmatter to keep the old path if you want it."
-            echo "$changed"
-          fi
 
       # Posts are authored with `draft: false` even inside a PR: `draft: true` is
       # excluded from the build, which would make this check vacuous. Merging is
@@ -82,7 +59,7 @@ jobs:
 
       # On main: the artifact Pages actually deploys.
       - name: Upload Pages artifact (main)
-        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        if: ${{ github.ref_name == github.event.repository.default_branch }}
         uses: actions/upload-pages-artifact@v5
         with:
           path: ./public
@@ -90,7 +67,7 @@ jobs:
   deploy:
     needs: build
     # Merging to main is the only publish path.
-    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    if: ${{ github.ref_name == github.event.repository.default_branch }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     concurrency:

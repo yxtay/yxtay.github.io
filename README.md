@@ -19,7 +19,7 @@ hugo build       # output in public/
 
 ## Writing
 
-Posts live in `content/blog/`:
+Posts live in `content/blog/`; the writing workflow and standard are in [CONTRIBUTING.md](CONTRIBUTING.md):
 
 ```yaml
 ---

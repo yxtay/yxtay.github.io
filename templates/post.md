@@ -3,7 +3,6 @@ title: "Concrete claim, not a subject area"
 date: 2026-01-01
 tags: ["tag-one", "tag-two"]
 description: "One sentence: the claim, used for listings and social cards."
-author: "YuXuan Tay"
 # math: true    # uncomment to load KaTeX on this page only
 ---
 

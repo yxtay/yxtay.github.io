@@ -23,15 +23,15 @@ Do not open a card you cannot source in public. See **Evidence**.
 ## Stage 2 — draft
 
 ```sh
-git checkout -b post/<slug>
+git checkout -b feat/<slug>
 cp templates/post.md content/blog/<YYYY-MM-DD>-<slug>.md
 hugo server            # http://localhost:1313/blog/<YYYY-MM-DD>-<slug>/
-git commit -m "post: <title>"
-git push -u origin post/<slug>
-gh pr create --fill --body-file templates/pr-body.md
+git commit -m "feat: add post <title>"
+git push -u origin feat/<slug>
+gh pr create --web       # opens the PR form with the template applied
 ```
 
-Then open the PR and use its template. CI builds the site and uploads it as the
+The PR form is pre-filled from `.github/PULL_REQUEST_TEMPLATE.md`. CI builds the site and uploads it as the
 `site-preview` artifact — that is the reviewable object, since it is the exact output
 `main` would deploy.
 
@@ -53,7 +53,6 @@ title: "Concrete claim, not a subject"
 date: 2026-12-05
 tags: ["sqlite", "databases"]
 description: "One line, used for listings and social cards."
-author: "YuXuan Tay"
 ---
 ```
 
@@ -117,6 +116,6 @@ mechanism behind a default — things a practitioner can act on.
 
 ## Commit and branch
 
-Branch `post/<slug>`, optionally `post/<slug>-<part>` for a series. Conventional commits:
-`post:`, `fix:`, `ci:`, `docs:`. Pre-commit runs on every commit (whitespace, gitleaks,
+Branch `feat/<slug>`, optionally `feat/<slug>-<part>` for a series. Conventional Commits:
+a new post is `feat:`, a correction `fix:`, plus `ci:`, `docs:`. Pre-commit runs on every commit (whitespace, gitleaks,
 actionlint) and should stay clean rather than be skipped.

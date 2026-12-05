@@ -14,8 +14,8 @@ permissions:
 
 concurrency:
   # A PR supersedes its own earlier run; deploys never cancel each other.
-  group: pages-${{ github.ref }}
-  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref_name != github.event.repository.default_branch }}
 
 env:
   # Single source of truth: the HUGO_VERSION repository variable
@@ -28,7 +28,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      # Full history so the URL guard can diff against the merge base.
+      # Full history so the renamed-post notice can diff against the merge base.
       - uses: actions/checkout@v7
         with:
           fetch-depth: 0
@@ -82,7 +82,7 @@ jobs:
 
       # On main: the artifact Pages actually deploys.
       - name: Upload Pages artifact (main)
-        if: github.event_name != 'pull_request'
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v5
         with:
           path: ./public

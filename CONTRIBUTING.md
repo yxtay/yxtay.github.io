@@ -111,6 +111,7 @@ mechanism behind a default — things a practitioner can act on.
 
 ## Commit and branch
 
+Corrections arrive as *Post correction* issues and are fixed in place with `fix:`.
 Branch `feat/<slug>`, optionally `feat/<slug>-<part>` for a series. Conventional Commits:
 a new post is `feat:`, a correction `fix:`, plus `ci:`, `docs:`. Pre-commit runs on every commit (whitespace, gitleaks,
 actionlint) and should stay clean rather than be skipped.

@@ -25,9 +25,8 @@ hugo server   # dev server on :1313
 hugo build    # build to public/ (gitignored)
 ```
 
-`pages.yml` builds on every PR and pushes that build as the `site-preview` artifact —
-nothing is published from a PR. Only a push to `main` uploads the Pages artifact and
-deploys.
+`pages.yml` builds on every PR but publishes nothing from it; the Vercel bot comments the
+preview link. Only a push to `main` uploads the Pages artifact and deploys.
 
 ## Writing
 

@@ -43,21 +43,11 @@ jobs:
 
       # Posts are authored with `draft: false` even inside a PR: `draft: true` is
       # excluded from the build, which would make this check vacuous. Merging is
-      # the publish act; the PR is the preview.
+      # the publish act; the Vercel preview on the PR is the preview.
       - name: Build
         run: hugo build --gc --minify
 
-      # On a PR: publish nothing, and hand the rendered site back as a downloadable
-      # workflow artifact so the draft can be read and diffed as it will render.
-      - name: Upload site preview (pull request)
-        if: github.event_name == 'pull_request'
-        uses: actions/upload-artifact@v7
-        with:
-          name: site-preview
-          path: ./public
-          retention-days: 7
-
-      # On main: the artifact Pages actually deploys.
+      # The artifact Pages deploys; only the default branch uploads it.
       - name: Upload Pages artifact (main)
         if: ${{ github.ref_name == github.event.repository.default_branch }}
         uses: actions/upload-pages-artifact@v5

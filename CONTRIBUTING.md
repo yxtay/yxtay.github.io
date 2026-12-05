@@ -31,11 +31,9 @@ git push -u origin feat/<slug>
 gh pr create --template .github/PULL_REQUEST_TEMPLATE/post.md
 ```
 
-Open the PR when the template's own comments are deleted and every item in its checklist
-is ticked.
-
-The PR body is `.github/PULL_REQUEST_TEMPLATE/post.md`. CI builds the site, and the Vercel
-bot comments a preview link on the PR — that is the reviewable object.
+The PR body is `.github/PULL_REQUEST_TEMPLATE/post.md`; open the PR once every item in its
+checklist is ticked. CI builds the site, and the Vercel bot comments a preview link on the
+PR — that is the reviewable object.
 
 ### Filename and URL
 

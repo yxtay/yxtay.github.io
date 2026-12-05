@@ -41,6 +41,12 @@ jobs:
           sudo mv hugo /usr/local/bin/hugo
           hugo version
 
+      # `hugo build` succeeds on a post with no description, a leftover template comment,
+      # or a future date that silently excludes it from the build. This is the gate that
+      # makes CONTRIBUTING.md enforceable.
+      - name: Check posts
+        run: python3 .github/scripts/check_posts.py
+
       # Posts are authored with `draft: false` even inside a PR: `draft: true` is
       # excluded from the build, which would make this check vacuous. Merging is
       # the publish act; the Vercel preview on the PR is the preview.

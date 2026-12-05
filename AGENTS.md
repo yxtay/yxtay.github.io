@@ -8,10 +8,14 @@ Hugo + PaperMod personal blog. Project overview, setup, usage and post frontmatt
 | Path | Purpose |
 |---|---|
 | `config.yaml` | Site config (giscus, nav, search, social) |
-| `content/blog/` | Posts; URLs are `/blog/<slug>/` and must not change |
+| `content/blog/` | Posts; the file path is the URL (`/blog/<YYYY-MM-DD>-<slug>/`) |
 | `content/{about,archives,search}.md` | Standalone pages; `archives`/`search` are layout stubs PaperMod requires |
 | `layouts/_partials/` | Overrides for PaperMod: `comments.html` (giscus), `extend_head.html` (KaTeX) |
 | `themes/PaperMod/` | Vendored upstream theme |
+| `templates/` | Starting points: `post.md`, `topic-card.md` |
+| `CONTRIBUTING.md` | The writing standard: topic card → draft → PR, and what counts as evidence |
+| `.github/ISSUE_TEMPLATE/topic.yml` | Blog topic form (the card schema) |
+| `.github/PULL_REQUEST_TEMPLATE.md` | PR body: evidence table, unverified list, checklist |
 
 ## Commands
 
@@ -19,6 +23,33 @@ Hugo + PaperMod personal blog. Project overview, setup, usage and post frontmatt
 hugo server   # dev server on :1313
 hugo build    # build to public/ (gitignored)
 ```
+
+`pages.yml` builds on every PR and pushes that build as the `site-preview` artifact —
+nothing is published from a PR. Only a push to `main` uploads the Pages artifact and
+deploys. A PR that deletes or renames a file in `content/blog/` gets an advisory notice:
+the path is the URL, so a rename leaves a 404, but URL stability is a preference here,
+not a gate.
+
+## Writing
+
+Posts are technical software and AI engineering: mechanisms, defaults, cost, failure
+modes — the things a practitioner can act on. The full standard is
+[CONTRIBUTING.md](CONTRIBUTING.md); these are the parts an agent must not violate.
+
+- **Every factual claim traces to a public primary source.** Source code, release notes,
+  commit/issue threads, specs, vendor docs, or a reproducible measurement with its method.
+  Not a blog post about the source, not a generated summary, not a forum reply.
+- **A private source is not a citation.** Chat transcripts, private repos, internal
+  hostnames, customer data and homelab state are a hint about what to look up. If a claim
+  only exists privately, reproduce it publicly (script + output) or drop it.
+- **Verify at write time, and name the version.** Defaults, limits, prices and versions
+  drift; a citation is the page or line actually read.
+- **Never invent** a measurement, a source's behaviour, a quote, or an issue.
+- **No secrets or private identifiers** — credentials, tokens, internal IPs/hostnames,
+  customer names, private URLs. Pre-commit runs `gitleaks` as a backstop, not as the rule.
+- **Post frontmatter is `title`, `date`, `tags`, `description`** (+ `math: true` for
+  KaTeX). Posts are written with no `draft: true`: a draft is excluded from the build, so
+  the CI check would validate nothing. The PR is the draft; merging publishes.
 
 ## Conventions
 

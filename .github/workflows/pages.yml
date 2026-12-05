@@ -1,18 +1,21 @@
-name: Deploy to GitHub Pages
+name: Build and deploy
 
 on:
   push:
     branches: [main]
+  pull_request:
+    branches: [main]
   workflow_dispatch:
 
+# Least privilege at workflow level: a PR (including one from a fork) only needs
+# the checkout. Pages permissions are granted on the deploy job alone.
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
-  group: pages
-  cancel-in-progress: false
+  # A PR supersedes its own earlier run; deploys never cancel each other.
+  group: pages-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 env:
   # Single source of truth: the HUGO_VERSION repository variable
@@ -23,30 +26,79 @@ env:
 jobs:
   build:
     runs-on: ubuntu-latest
-    environment: github-pages
+    timeout-minutes: 10
     steps:
+      # Full history so the URL guard can diff against the merge base.
       - uses: actions/checkout@v7
         with:
+          fetch-depth: 0
           submodules: false
 
       - name: Install Hugo
         run: |
+          set -euo pipefail
           curl -sfL -o hugo.tar.gz \
             "https://github.com/gohugoio/hugo/releases/download/v${HUGO_VERSION}/hugo_${HUGO_VERSION}_linux-amd64.tar.gz"
           tar xzf hugo.tar.gz hugo
           sudo mv hugo /usr/local/bin/hugo
           hugo version
 
+      # The file path is the URL, so renaming a post leaves a 404 behind. Traffic is low,
+      # so this is a NOTICE, not a gate: it flags the case and points at the one-line fix
+      # (`url:` in frontmatter keeps the old path) without blocking the PR.
+      # Only the base commit SHA is used (validated as a hex SHA), never a branch name or
+      # any other PR-supplied string, so there is no injection surface.
+      - name: Note renamed posts
+        if: github.event_name == 'pull_request'
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          set -euo pipefail
+          if ! printf '%s' "$BASE_SHA" | grep -Eq '^[0-9a-f]{40}$'; then
+            echo "::warning::Base SHA missing or malformed; skipped the renamed-post check."
+            exit 0
+          fi
+          changed=$(git diff --name-status "$BASE_SHA"...HEAD -- content/blog | grep -E '^(D|R)' || true)
+          if [ -n "$changed" ]; then
+            echo "::notice::Post deleted or renamed. The file path is the URL, so this leaves a 404. Set 'url:' in the new post's frontmatter to keep the old path if you want it."
+            echo "$changed"
+          fi
+
+      # Posts are authored with `draft: false` even inside a PR: `draft: true` is
+      # excluded from the build, which would make this check vacuous. Merging is
+      # the publish act; the PR is the preview.
       - name: Build
         run: hugo build --gc --minify
 
-      - uses: actions/upload-pages-artifact@v5
+      # On a PR: publish nothing, and hand the rendered site back as a downloadable
+      # workflow artifact so the draft can be read and diffed as it will render.
+      - name: Upload site preview (pull request)
+        if: github.event_name == 'pull_request'
+        uses: actions/upload-artifact@v7
+        with:
+          name: site-preview
+          path: ./public
+          retention-days: 7
+
+      # On main: the artifact Pages actually deploys.
+      - name: Upload Pages artifact (main)
+        if: github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@v5
         with:
           path: ./public
 
   deploy:
     needs: build
+    # Merging to main is the only publish path.
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
+    timeout-minutes: 10
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    permissions:
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}

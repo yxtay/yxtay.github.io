@@ -1,0 +1,122 @@
+# Writing a post
+
+Two stages, and the split is deliberate: **a topic is agreed before research time is
+spent, and a draft is agreed before it is published.** Reviewing a 200-word topic card is
+cheap; reviewing a 2,000-word draft is not. Reject early, not late.
+
+```
+topic card (issue)  ->  approved  ->  draft (branch)  ->  PR  ->  merge = publish
+```
+
+## Stage 1 — topic card
+
+Open a *Blog topic* issue (`.github/ISSUE_TEMPLATE/topic.yml`). The card must state a
+**thesis**, not a subject: "SQLite's WAL reset race" is a subject, "a WAL reset race made
+corruption look like failing hardware, and the fix is a version pin" is a thesis.
+
+A card is approved when every field is filled and the thesis is falsifiable. Approval
+labels the issue `topic/approved`. A rejected card is closed with the reason — the reason
+is the useful artifact, because it stops the same idea being re-proposed in a month.
+
+Do not open a card you cannot source in public. See **Evidence**.
+
+## Stage 2 — draft
+
+```sh
+git checkout -b post/<slug>
+cp templates/post.md content/blog/<YYYY-MM-DD>-<slug>.md
+hugo server            # http://localhost:1313/blog/<YYYY-MM-DD>-<slug>/
+git commit -m "post: <title>"
+git push -u origin post/<slug>
+gh pr create --fill --body-file templates/pr-body.md
+```
+
+Then open the PR and use its template. CI builds the site and uploads it as the
+`site-preview` artifact — that is the reviewable object, since it is the exact output
+`main` would deploy.
+
+### Filename and URL
+
+`content/blog/<YYYY-MM-DD>-<slug>.md` — the path is the URL, `/blog/<YYYY-MM-DD>-<slug>/`.
+The slug is lowercase kebab-case and the date is the publication date.
+
+URL stability is a **preference, not a constraint**: this is a low-traffic blog, so breaking
+a URL is acceptable when the new one is better. A PR that deletes or renames a post gets an
+advisory notice from CI, not a failure. If an inbound link is worth preserving, keep the old
+path with `url: /blog/<old-slug>/` in frontmatter instead of freezing a bad filename.
+
+### Frontmatter
+
+```yaml
+---
+title: "Concrete claim, not a subject"
+date: 2026-12-05
+tags: ["sqlite", "databases"]
+description: "One line, used for listings and social cards."
+author: "YuXuan Tay"
+---
+```
+
+`math: true` additionally loads KaTeX on that page. `draft: true` is **not** used for PR
+drafts — a draft is excluded from the build, so the CI check would validate nothing.
+The PR is the draft; merging is publishing.
+
+## Evidence
+
+**Every factual claim traces to a public primary source.** This is a structural rule, not
+a style preference.
+
+- **Primary beats secondary.** Source code, release notes, commit and issue threads, specs,
+  vendor docs, a reproducible measurement with its method. Not a blog post *about* the
+  source, not an AI summary, not a forum reply.
+- **Private sources are not evidence.** Chat transcripts, private repos, internal hostnames,
+  customer data, and your own homelab state are a hint about what to go look up, never a
+  citation. If a claim only exists in a private system, either reproduce it publicly
+  (a script in the PR, run output pasted with the command that produced it) or drop the claim.
+- **Verify at write time.** Docs move. A version number, a default, a price, a limit —
+  re-check it in the same session that writes it, and say which version you checked.
+- **Mark the boundary.** "I measured X on Y, N=…" is honest. "X is faster" is a claim
+  about the world. Say which one you are making.
+- **Cite the thing you read.** Link the exact page, section, or line. A repo root link is
+  not a citation.
+
+A section is not a citation. If a paragraph has no source and is not your own stated
+reasoning, it does not ship.
+
+### Both directions
+
+A claim that is *too strong* is a factual error; a claim that is right but unsourced is an
+assertion the reader cannot check, and this blog's standard is that they can.
+
+## Shape
+
+Technical software and AI engineering. Working constraints, cost, failure modes, the
+mechanism behind a default — things a practitioner can act on.
+
+- **Argue one thing.** One mechanism, one decision, or one measurement per post. If it
+  needs "and also", it is two posts.
+- **Open with the finding.** Not with "in today's fast-moving landscape". The first
+  paragraph states the claim; the rest earns it.
+- **Show the mechanism.** The reader came for *why*, and a mechanism is what makes the
+  post true rather than plausible. Traces, source excerpts, tables, diffs.
+- **State the limits.** Sample size, versions, hardware, what you did not test. The
+  limits section is what separates a measurement from marketing.
+- **No survey without a verdict.** A comparison ends with a pick and the criterion that
+  decided it, or it is a link list.
+- **Code is runnable.** Every snippet either runs as shown or is marked `# elided`.
+- **1,200–2,500 words** unless the subject genuinely needs more. Length is not depth.
+
+## Not allowed
+
+- Invented measurements, invented source behaviour, invented quotes or issues.
+- Citing a page you did not open, or a version you did not check.
+- Secrets, credentials, tokens, private keys, internal IPs or hostnames, customer names,
+  private URLs. Pre-commit runs `gitleaks`; it is a backstop, not the rule.
+- Publishing conversation transcripts or personal data as evidence.
+- Pushing to `main`, or merging your own post PR. The PR is the review.
+
+## Commit and branch
+
+Branch `post/<slug>`, optionally `post/<slug>-<part>` for a series. Conventional commits:
+`post:`, `fix:`, `ci:`, `docs:`. Pre-commit runs on every commit (whitespace, gitleaks,
+actionlint) and should stay clean rather than be skipped.

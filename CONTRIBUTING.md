@@ -38,7 +38,9 @@ PR — that is the reviewable object.
 ### Filename and URL
 
 `content/blog/<YYYY-MM-DD>-<slug>.md` — the path is the URL, `/blog/<YYYY-MM-DD>-<slug>/`.
-The slug is lowercase kebab-case and the date is the publication date.
+The slug is lowercase kebab-case and the date is the publication date: today or earlier,
+because Hugo leaves a future-dated post out of the build and the preview. Merging publishes
+immediately.
 
 URL stability is a **preference, not a constraint**: this is a low-traffic blog, so breaking
 a URL is acceptable when the new one is better. If an inbound link is worth preserving, keep the old
@@ -64,7 +66,7 @@ a style preference.
   (a script in the PR, run output pasted with the command that produced it) or drop the claim.
 - **Verify at write time.** Docs move. A version number, a default, a price, a limit —
   re-check it in the same session that writes it, and say which version you checked.
-- **Date the post's facts.** Posts are not revisited, so each must stand on its own: state
+- **Date the post's facts.** Posts are not routinely revisited, so each must stand on its own: state
   the version and the date checked in the post (e.g. "Checked against X 1.2.3, 2026-12-05").
 - **Mark the boundary.** "I measured X on Y, N=…" is honest. "X is faster" is a claim
   about the world. Say which one you are making.
@@ -106,7 +108,7 @@ mechanism behind a default — things a practitioner can act on.
   or hostnames, customer names, private URLs, or non-public work material even if it is not
   a secret. Pre-commit runs `gitleaks`; it is a backstop, not the rule.
 - Evidence is a public source, never a conversation transcript or personal data.
-- Pushing to `main`. Merge only through a PR, after walking its checklist; there is one
+- Never push to `main`. Merge only through a PR, after walking its checklist; there is one
   maintainer, so the checklist and the preview are the review.
 
 ## Commit and branch

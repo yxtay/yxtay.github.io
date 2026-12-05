@@ -1,7 +1,12 @@
 # AI Agent Instructions
 
-Hugo + PaperMod personal blog. Overview, setup, commands, KaTeX and giscus: see
+Hugo + PaperMod personal blog. Overview, setup, KaTeX and giscus: see
 [README.md](README.md).
+
+```sh
+hugo server   # dev server on :1313
+hugo build    # build to public/ (gitignored)
+```
 
 Before creating or editing anything under `content/blog/`, or a topic card, read
 [CONTRIBUTING.md](CONTRIBUTING.md). A claim ships only with a public primary source: state
@@ -33,6 +38,6 @@ what you read or ran, mark inference as inference, and write public information 
   - Vercel: the project's **Environment Variables** settings (dashboard).
   - Cloudflare Pages: the build variable (dashboard, Production and Preview).
   Hosts' bundled Hugo is too old, so each of the three must be bumped by hand together.
-- `pages.yml` builds every PR and publishes nothing from it; the Vercel bot comments the
+- `pages.yml` builds every PR to `main` and publishes nothing from it; the Vercel bot comments the
   preview link. Only a push to `main` deploys.
 - Commit through the pre-commit hooks. `gitleaks` is the backstop for secrets, not the rule.

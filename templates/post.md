@@ -10,6 +10,9 @@ description: "One sentence: the claim, used for listings and social cards."
 HOW TO USE THIS TEMPLATE
 - Copy to content/blog/<YYYY-MM-DD>-<slug>.md and fill the sections in order.
 - Not every section applies. Delete a section rather than leaving it empty.
+- The middle sections fit the diagnosis shape. For a comparison, deep dive, measurement or
+  field note, keep the opening, "Where this does not hold" and "Sources", and adapt the
+  rest to the shape.
 - DELETE ALL HTML COMMENTS BEFORE REQUESTING REVIEW, including this one.
 - Hard rule: every factual claim traces to a public primary source. Your own reasoning
   is fine, but it must read as reasoning ("this implies", "because of X at line Y"),
@@ -65,13 +68,3 @@ instead of a docs restatement. -->
      AI-generated summaries, or a bare repo root link. -->
 
 - [Title](https://example.com/exact/page#section) — what it supports
-
-<!--
-BEFORE YOU OPEN THE PR
-- [ ] One argument, and the post makes it
-- [ ] Every claim in the Evidence table of the PR body has a public source here
-- [ ] Versions and the date checked stated in the post for anything that drifts; links pinned (commit SHA, versioned docs)
-- [ ] Code runs as shown, or is marked `# elided`
-- [ ] No comments left in the file; no placeholder text
-- [ ] Filename date matches `date:`; no existing post renamed
--->

@@ -33,4 +33,5 @@ Preview: <!-- the Vercel bot's Preview link on this PR -->
 - [ ] Limits and untested cases are stated in the post
 - [ ] Code snippets run as shown, or are marked `# elided`
 - [ ] No secret, credential, internal hostname/IP, customer name or private URL
-- [ ] Filename is `content/blog/YYYY-MM-DD-slug.md`; frontmatter has `title`, `date`, `tags`, `description`; not `draft: true`
+- [ ] Filename is `content/blog/YYYY-MM-DD-slug.md` and its date matches `date:`; frontmatter has `title`, `date`, `tags`, `description`; not `draft: true`
+- [ ] No HTML comments or placeholder text left in the post

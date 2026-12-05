@@ -31,6 +31,9 @@ git push -u origin feat/<slug>
 gh pr create --template .github/PULL_REQUEST_TEMPLATE/post.md
 ```
 
+Open the PR when the template's own comments are deleted and every item in its checklist
+is ticked.
+
 The PR body is `.github/PULL_REQUEST_TEMPLATE/post.md`. CI builds the site, and the Vercel
 bot comments a preview link on the PR — that is the reviewable object.
 
@@ -45,16 +48,7 @@ path with `url: /blog/<old-slug>/` in frontmatter instead of freezing a bad file
 
 ### Frontmatter
 
-```yaml
----
-title: "Concrete claim, not a subject"
-date: 2026-12-05
-tags: ["sqlite", "databases"]
-description: "One line, used for listings and social cards."
----
-```
-
-`math: true` additionally loads KaTeX on that page. `draft: true` is **not** used for PR
+See `templates/post.md`. The title is a concrete claim, not a subject. `draft: true` is **not** used for PR
 drafts — a draft is excluded from the build, so the preview would show nothing.
 The PR is the draft; merging is publishing.
 
@@ -103,15 +97,17 @@ mechanism behind a default — things a practitioner can act on.
 - **Code is runnable.** Every snippet either runs as shown or is marked `# elided`.
 - **1,200–2,500 words** unless the subject genuinely needs more. Length is not depth.
 
-## Not allowed
+## Hard limits
 
-- Invented measurements, invented source behaviour, invented quotes or issues.
-- Citing a page you did not open, or a version you did not check.
-- Claims you did not verify because an AI assistant wrote them. Drafting help is fine; the
-  author owns every claim, and code or a measurement shown as run must have been run.
-- Secrets, credentials, tokens, private keys, internal IPs or hostnames, customer names,
-  private URLs, or non-public work material even if it is not a secret. Pre-commit runs `gitleaks`; it is a backstop, not the rule.
-- Publishing conversation transcripts or personal data as evidence.
+- State only what you read or ran, and cite only pages you opened at the version you
+  checked. Mark inference as inference. Never invent a measurement, a source's behaviour,
+  a quote or an issue.
+- AI drafting help is fine; the author owns every claim, verifies it against its source,
+  and runs any code or measurement shown as run.
+- Write public information only: no secrets, credentials, tokens, private keys, internal IPs
+  or hostnames, customer names, private URLs, or non-public work material even if it is not
+  a secret. Pre-commit runs `gitleaks`; it is a backstop, not the rule.
+- Evidence is a public source, never a conversation transcript or personal data.
 - Pushing to `main`. Merge only through a PR, after walking its checklist; there is one
   maintainer, so the checklist and the preview are the review.
 

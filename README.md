@@ -6,7 +6,7 @@ Built with [Hugo](https://gohugo.io/) and the [PaperMod](https://github.com/adit
 
 ## Requirements
 
-- Hugo >= 0.158.0
+- Hugo >= 0.158.0 (PaperMod's minimum)
 
 The theme is vendored in `themes/PaperMod`, so no `git submodule` or Go toolchain is needed.
 
@@ -19,16 +19,8 @@ hugo build       # output in public/
 
 ## Writing
 
-Posts live in `content/blog/`; the writing workflow and standard are in [CONTRIBUTING.md](CONTRIBUTING.md):
-
-```yaml
----
-title: "Post title"
-date: 2020-06-30
-tags: ["python"]
-description: "One-line summary used for listings and social cards."
----
-```
+Posts live in `content/blog/`. Start from `templates/post.md`, which defines the frontmatter;
+the workflow and standard are in [CONTRIBUTING.md](CONTRIBUTING.md).
 
 Set `math: true` in a post's frontmatter to load KaTeX on that page.
 

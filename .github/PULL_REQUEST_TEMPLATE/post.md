@@ -27,7 +27,6 @@ Preview: <!-- the Vercel bot's Preview link on this PR -->
 
 ## Checklist
 
-CI checks the filename, frontmatter and `draft: true`; this list is the judgment calls.
 
 - [ ] Title states the claim; the intro states the thesis; the post argues one thing
 - [ ] Every load-bearing claim has a public primary source above; none rests on a private
@@ -35,3 +34,4 @@ CI checks the filename, frontmatter and `draft: true`; this list is the judgment
 - [ ] Limits and untested cases are stated in the post
 - [ ] Code snippets run as shown, or are marked `# elided`
 - [ ] No secret, credential, internal hostname/IP, customer name or private URL
+- [ ] Filename is `content/blog/YYYY-MM-DD-slug.md`; frontmatter has `title`, `date`, `tags`, `description`; not `draft: true`

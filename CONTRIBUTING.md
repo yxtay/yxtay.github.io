@@ -31,7 +31,7 @@ git push -u origin feat/<slug>
 gh pr create --template .github/PULL_REQUEST_TEMPLATE/post.md
 ```
 
-The post template is `.github/PULL_REQUEST_TEMPLATE/post.md`. CI checks the filename and frontmatter, builds the site and uploads it as the
+The post template is `.github/PULL_REQUEST_TEMPLATE/post.md`. CI builds the site and uploads it as the
 `site-preview` artifact — that is the reviewable object, since it is the exact output
 `main` would deploy.
 

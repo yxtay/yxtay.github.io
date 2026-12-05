@@ -27,7 +27,6 @@ Preview: <!-- the Vercel bot's Preview link on this PR -->
 
 ## Checklist
 
-
 - [ ] Title states the claim; the intro states the thesis; the post argues one thing
 - [ ] Every load-bearing claim has a public primary source above; none rests on a private
       conversation, private repo or internal host state

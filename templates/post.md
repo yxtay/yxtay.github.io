@@ -70,7 +70,7 @@ instead of a docs restatement. -->
 BEFORE YOU OPEN THE PR
 - [ ] One argument, and the post makes it
 - [ ] Every claim in the Evidence table of the PR body has a public source here
-- [ ] Versions and dates stated for anything that drifts
+- [ ] Versions and the date checked stated in the post for anything that drifts; links pinned (commit SHA, versioned docs)
 - [ ] Code runs as shown, or is marked `# elided`
 - [ ] No comments left in the file; no placeholder text
 - [ ] Filename date matches `date:`; no existing post renamed

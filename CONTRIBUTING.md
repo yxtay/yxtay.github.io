@@ -14,8 +14,8 @@ Open a *Blog topic* issue (`.github/ISSUE_TEMPLATE/topic.md`). The card must sta
 **thesis**, not a subject: "SQLite's WAL reset race" is a subject, "a WAL reset race made
 corruption look like failing hardware, and the fix is a version pin" is a thesis.
 
-A card is approved when the required sections are filled and the thesis is falsifiable. Approval
-labels the issue `topic/approved`. A rejected card is closed with the reason — the reason
+The maintainer approves a card when the required sections are filled and the thesis is
+falsifiable, and labels the issue `topic/approved`. A rejected card is closed with the reason — the reason
 is the useful artifact, because it stops the same idea being re-proposed in a month.
 
 Do not open a card you cannot source in public. See **Evidence**.
@@ -31,8 +31,8 @@ git push -u origin feat/<slug>
 gh pr create --template .github/PULL_REQUEST_TEMPLATE/post.md
 ```
 
-The post template is `.github/PULL_REQUEST_TEMPLATE/post.md`. CI builds the site, and the Vercel bot comments a
-preview link on the PR — that is the reviewable object.
+The PR body is `.github/PULL_REQUEST_TEMPLATE/post.md`. CI builds the site, and the Vercel
+bot comments a preview link on the PR — that is the reviewable object.
 
 ### Filename and URL
 
@@ -40,7 +40,7 @@ preview link on the PR — that is the reviewable object.
 The slug is lowercase kebab-case and the date is the publication date.
 
 URL stability is a **preference, not a constraint**: this is a low-traffic blog, so breaking
-a URL is acceptable when the new one is better. CI does not check for it. If an inbound link is worth preserving, keep the old
+a URL is acceptable when the new one is better. If an inbound link is worth preserving, keep the old
 path with `url: /blog/<old-slug>/` in frontmatter instead of freezing a bad filename.
 
 ### Frontmatter
@@ -55,7 +55,7 @@ description: "One line, used for listings and social cards."
 ```
 
 `math: true` additionally loads KaTeX on that page. `draft: true` is **not** used for PR
-drafts — a draft is excluded from the build, so the CI check would validate nothing.
+drafts — a draft is excluded from the build, so the preview would show nothing.
 The PR is the draft; merging is publishing.
 
 ## Evidence
@@ -72,18 +72,18 @@ a style preference.
   (a script in the PR, run output pasted with the command that produced it) or drop the claim.
 - **Verify at write time.** Docs move. A version number, a default, a price, a limit —
   re-check it in the same session that writes it, and say which version you checked.
+- **Date the post's facts.** Posts are not revisited, so each must stand on its own: state
+  the version and the date checked in the post (e.g. "Checked against X 1.2.3, 2026-12-05").
 - **Mark the boundary.** "I measured X on Y, N=…" is honest. "X is faster" is a claim
   about the world. Say which one you are making.
 - **Cite the thing you read.** Link the exact page, section, or line. A repo root link is
   not a citation.
+- **Pin the link.** Source code: a commit-SHA permalink, not `main`. Docs: the versioned
+  URL, not `latest`. A link that can change under the claim is not a citation.
 
 A section is not a citation. If a paragraph has no source and is not your own stated
-reasoning, it does not ship.
-
-### Both directions
-
-A claim that is *too strong* is a factual error; a claim that is right but unsourced is an
-assertion the reader cannot check, and this blog's standard is that they can.
+reasoning, it does not ship. A claim stronger than its source is a factual error; a right
+but unsourced claim is an assertion the reader cannot check.
 
 ## Shape
 
@@ -107,10 +107,13 @@ mechanism behind a default — things a practitioner can act on.
 
 - Invented measurements, invented source behaviour, invented quotes or issues.
 - Citing a page you did not open, or a version you did not check.
+- Claims you did not verify because an AI assistant wrote them. Drafting help is fine; the
+  author owns every claim, and code or a measurement shown as run must have been run.
 - Secrets, credentials, tokens, private keys, internal IPs or hostnames, customer names,
-  private URLs. Pre-commit runs `gitleaks`; it is a backstop, not the rule.
+  private URLs, or non-public work material even if it is not a secret. Pre-commit runs `gitleaks`; it is a backstop, not the rule.
 - Publishing conversation transcripts or personal data as evidence.
-- Pushing to `main`, or merging your own post PR. The PR is the review.
+- Pushing to `main`. Merge only through a PR, after walking its checklist; there is one
+  maintainer, so the checklist and the preview are the review.
 
 ## Commit and branch
 

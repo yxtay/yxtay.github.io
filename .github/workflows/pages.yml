@@ -1,18 +1,21 @@
-name: Deploy to GitHub Pages
+name: Build and deploy
 
 on:
   push:
     branches: [main]
+  pull_request:
+    branches: [main]
   workflow_dispatch:
 
+# Least privilege at workflow level: a PR (including one from a fork) only needs
+# the checkout. Pages permissions are granted on the deploy job alone.
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
-  group: pages
-  cancel-in-progress: false
+  # A PR supersedes its own earlier run; deploys never cancel each other.
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref_name != github.event.repository.default_branch }}
 
 env:
   # Single source of truth: the HUGO_VERSION repository variable
@@ -23,7 +26,7 @@ env:
 jobs:
   build:
     runs-on: ubuntu-latest
-    environment: github-pages
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v7
         with:
@@ -31,22 +34,38 @@ jobs:
 
       - name: Install Hugo
         run: |
+          set -euo pipefail
           curl -sfL -o hugo.tar.gz \
             "https://github.com/gohugoio/hugo/releases/download/v${HUGO_VERSION}/hugo_${HUGO_VERSION}_linux-amd64.tar.gz"
           tar xzf hugo.tar.gz hugo
           sudo mv hugo /usr/local/bin/hugo
           hugo version
 
+      # Posts are authored with `draft: false` even inside a PR: `draft: true` is
+      # excluded from the build, which would make this check vacuous. Merging is
+      # the publish act; the Vercel preview on the PR is the preview.
       - name: Build
         run: hugo build --gc --minify
 
-      - uses: actions/upload-pages-artifact@v5
+      # The artifact Pages deploys; only the default branch uploads it.
+      - name: Upload Pages artifact (main)
+        if: ${{ github.ref_name == github.event.repository.default_branch }}
+        uses: actions/upload-pages-artifact@v5
         with:
           path: ./public
 
   deploy:
     needs: build
+    # Merging to main is the only publish path.
+    if: ${{ github.ref_name == github.event.repository.default_branch }}
     runs-on: ubuntu-latest
+    timeout-minutes: 10
+    concurrency:
+      group: ${{ github.workflow }}
+      cancel-in-progress: false
+    permissions:
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}

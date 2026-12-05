@@ -23,8 +23,6 @@ Please star the repo if you find it useful.
 The repository has been configured as a [project template][github-template]
 which you may use to generate new python project repositories.
 
-![Use this tempalte](/static/images/use-this-template.png)
-
 ## Motivation
 
 Environment, package and dependency management is important if you have

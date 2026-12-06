@@ -44,15 +44,16 @@ what you read or ran, mark inference as inference, and write public information 
   buttons — is built from `baseURL`, so each host must build with its own. All three build through
   **`./build.sh`** (Build Command on Vercel and Cloudflare, same command in `pages.yml`):
 
-  | Host | baseURL |
+  | Host / build | baseURL |
   |---|---|
   | GitHub Pages, local | `config.yaml` (`https://yxtay.github.io/`) |
-  | Cloudflare Pages | `https://yxtay.pages.dev/` |
-  | Vercel | `https://yxtay.vercel.app/` |
+  | Cloudflare Pages, `main` | `https://yxtay.pages.dev/` |
+  | Cloudflare Pages, preview | `$CF_PAGES_URL` (`<commit>.<project>.pages.dev`) |
+  | Vercel, `production` | `https://yxtay.vercel.app/` |
+  | Vercel, preview | `$VERCEL_BRANCH_URL`, else `$VERCEL_URL` |
 
-  Previews use the same host domain, not a third one: `CF_PAGES_URL` is the per-deployment
-  `<commit>.<project>.pages.dev` and `VERCEL_URL`/`VERCEL_BRANCH_URL` are per-deployment hosts, so
-  they would give every preview its own canonical. `HUGO_BASEURL` still overrides everything
+  Stable domains belong to the main branch only: a preview build advertises its own deployment
+  URL, so linking there never lands on another branch's site. `HUGO_BASEURL` overrides everything
   (Hugo's own variable; a `-b` flag beats it).
   Do not enable `relativeURLs`: it rewrites `href`/`src` after rendering but leaves `canonical`,
   `og:url`, the sitemap and RSS absolute, so it neither fixes previews nor changes SEO metadata.

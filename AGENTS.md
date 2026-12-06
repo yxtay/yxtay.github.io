@@ -6,6 +6,7 @@ Hugo + PaperMod personal blog. Overview, setup, KaTeX and giscus: see
 ```sh
 hugo server   # dev server on :1313
 hugo build    # build to public/ (gitignored)
+./build.sh    # build the way each host builds (see Conventions: baseURL)
 ```
 
 Before creating or editing anything under `content/blog/`, or a topic card, read
@@ -38,6 +39,14 @@ what you read or ran, mark inference as inference, and write public information 
   - Vercel: the project's **Environment Variables** settings (dashboard).
   - Cloudflare Pages: the build variable (dashboard, Production and Preview).
   Hosts' bundled Hugo is too old, so each of the three must be bumped by hand together.
+- Build every host through `./build.sh`, never bare `hugo build`: Hugo derives `rel=canonical`,
+  `og:url`, `sitemap.xml`, RSS and the share links from `baseURL`, and `config.yaml` holds only the
+  GitHub Pages domain. The script resolves each host's own from the variables it injects (see its
+  header). `pages.yml` calls it too.
+- Do not "fix" cross-host links by editing `baseURL` in `config.yaml` or by enabling
+  `relativeURLs`: the latter rewrites `href`/`src` after rendering and leaves `canonical`,
+  `og:url`, the sitemap and RSS absolute, so it changes nothing that matters.
+- `HUGO_BASEURL` is the only override; do not introduce a second one.
 - `pages.yml` builds every PR to `main` and publishes nothing from it; the Vercel bot comments the
   preview link. Only a push to `main` deploys.
 - Commit through the pre-commit hooks. `gitleaks` is the backstop for secrets, not the rule.

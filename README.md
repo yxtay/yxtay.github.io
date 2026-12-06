@@ -14,7 +14,7 @@ The theme is vendored in `themes/PaperMod`, so no `git submodule` or Go toolchai
 
 ```bash
 hugo server      # http://localhost:1313
-hugo build       # output in public/
+./build.sh       # output in public/, baseURL per host (see AGENTS.md)
 ```
 
 ## Writing

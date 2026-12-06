@@ -8,7 +8,7 @@
 #   Cloudflare Pages, main branch     https://yxtay.pages.dev/   (no stable env var exists)
 #   Cloudflare Pages, other branch    $CF_PAGES_URL         <commit>.<project>.pages.dev
 #   Vercel, production                $VERCEL_PROJECT_PRODUCTION_URL, else https://yxtay.vercel.app/
-#   Vercel, preview                   $VERCEL_BRANCH_URL, else $VERCEL_URL
+#   Vercel, preview                   $VERCEL_URL, else $VERCEL_BRANCH_URL
 #
 # HUGO_BASEURL overrides all of it (Hugo's own variable; a -b flag beats both).
 set -eu
@@ -35,7 +35,7 @@ if [ -z "$base" ] && [ -n "${VERCEL_ENV:-}" ]; then
     # change needs no commit here.
     base="${VERCEL_PROJECT_PRODUCTION_URL:-yxtay.vercel.app}"
   else
-    base="${VERCEL_BRANCH_URL:-${VERCEL_URL:-}}"   # host only, no scheme
+    base="${VERCEL_URL:-${VERCEL_BRANCH_URL:-}}"   # host only, no scheme
   fi
 fi
 

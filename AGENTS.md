@@ -50,7 +50,7 @@ what you read or ran, mark inference as inference, and write public information 
   | Cloudflare Pages, `main` | `https://yxtay.pages.dev/` |
   | Cloudflare Pages, preview | `$CF_PAGES_URL` (`<commit>.<project>.pages.dev`) |
   | Vercel, `production` | `$VERCEL_PROJECT_PRODUCTION_URL`, else `https://yxtay.vercel.app/` |
-  | Vercel, preview | `$VERCEL_BRANCH_URL`, else `$VERCEL_URL` |
+  | Vercel, preview | `$VERCEL_URL` (per-deployment), else `$VERCEL_BRANCH_URL` |
 
   Stable domains belong to the main branch only: a preview build advertises its own deployment
   URL, so linking there never lands on another branch's site. `VERCEL_URL` and `CF_PAGES_URL` are

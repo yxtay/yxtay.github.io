@@ -39,26 +39,14 @@ what you read or ran, mark inference as inference, and write public information 
   - Vercel: the project's **Environment Variables** settings (dashboard).
   - Cloudflare Pages: the build variable (dashboard, Production and Preview).
   Hosts' bundled Hugo is too old, so each of the three must be bumped by hand together.
-- `baseURL` in `config.yaml` is the GitHub Pages domain (`https://yxtay.github.io/`). Every absolute
-  URL in the output — `rel=canonical`, `og:url`, `sitemap.xml`, RSS `<link>`/`<guid>`, share
-  buttons — is built from `baseURL`, so each host must build with its own. All three build through
-  **`./build.sh`** (Build Command on Vercel and Cloudflare, same command in `pages.yml`):
-
-  | Host / build | baseURL |
-  |---|---|
-  | GitHub Pages, local | `config.yaml` (`https://yxtay.github.io/`) |
-  | Cloudflare Pages, `main` | `https://yxtay.pages.dev/` |
-  | Cloudflare Pages, preview | `$CF_PAGES_URL` (`<commit>.<project>.pages.dev`) |
-  | Vercel, `production` | `$VERCEL_PROJECT_PRODUCTION_URL`, else `https://yxtay.vercel.app/` |
-  | Vercel, preview | `$VERCEL_URL` (per-deployment), else `$VERCEL_BRANCH_URL` |
-
-  Stable domains belong to the main branch only: a preview build advertises its own deployment
-  URL, so linking there never lands on another branch's site. `VERCEL_URL` and `CF_PAGES_URL` are
-  per-deployment (a commit hash / deployment host), so they are used on previews and never on
-  main; Cloudflare publishes no stable-domain variable, so `yxtay.pages.dev` is hardcoded.
-  `HUGO_BASEURL` overrides everything (Hugo's own variable; a `-b` flag beats it).
-  Do not enable `relativeURLs`: it rewrites `href`/`src` after rendering but leaves `canonical`,
-  `og:url`, the sitemap and RSS absolute, so it neither fixes previews nor changes SEO metadata.
+- Build every host through `./build.sh`, never bare `hugo build`: Hugo derives `rel=canonical`,
+  `og:url`, `sitemap.xml`, RSS and the share links from `baseURL`, and `config.yaml` holds only the
+  GitHub Pages domain. The script resolves each host's own from the variables it injects (see its
+  header). `pages.yml` calls it too.
+- Do not "fix" cross-host links by editing `baseURL` in `config.yaml` or by enabling
+  `relativeURLs`: the latter rewrites `href`/`src` after rendering and leaves `canonical`,
+  `og:url`, the sitemap and RSS absolute, so it changes nothing that matters.
+- `HUGO_BASEURL` is the only override; do not introduce a second one.
 - `pages.yml` builds every PR to `main` and publishes nothing from it; the Vercel bot comments the
   preview link. Only a push to `main` deploys.
 - Commit through the pre-commit hooks. `gitleaks` is the backstop for secrets, not the rule.

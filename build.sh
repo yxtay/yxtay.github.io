@@ -15,13 +15,17 @@ cd "$(dirname "$0")"
 
 base="${HUGO_BASEURL:-}"
 
-if [ -z "$base" ] && [ "${CF_PAGES:-}" = 1 ] \
-  && [ "${CF_PAGES_BRANCH:-}" != "${PRODUCTION_BRANCH:-main}" ]; then
+if [ -z "$base" ] && [ "${CF_PAGES:-}" = 1 ]; then
   base="${CF_PAGES_URL:-}"
 fi
 
 if [ -z "$base" ] && [ -n "${VERCEL_ENV:-}" ] && [ "$VERCEL_ENV" != production ]; then
-  base="${VERCEL_BRANCH_URL:-${VERCEL_URL:-}}"
+  if [ "$VERCEL_ENV" != production ]; then
+    base="${VERCEL_BRANCH_URL:-${VERCEL_URL:-}}"
+  else
+    base="${VERCEL_URL:-}"
+  fi
+  
 fi
 
 if [ -z "$base" ]; then

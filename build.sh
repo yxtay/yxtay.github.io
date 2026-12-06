@@ -25,7 +25,7 @@ if [ -z "$base" ] && [ -n "${VERCEL_ENV:-}" ] && [ "$VERCEL_ENV" != production ]
   else
     base="${VERCEL_URL:-}"
   fi
-  
+
 fi
 
 if [ -z "$base" ]; then

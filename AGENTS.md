@@ -49,12 +49,14 @@ what you read or ran, mark inference as inference, and write public information 
   | GitHub Pages, local | `config.yaml` (`https://yxtay.github.io/`) |
   | Cloudflare Pages, `main` | `https://yxtay.pages.dev/` |
   | Cloudflare Pages, preview | `$CF_PAGES_URL` (`<commit>.<project>.pages.dev`) |
-  | Vercel, `production` | `https://yxtay.vercel.app/` |
+  | Vercel, `production` | `$VERCEL_PROJECT_PRODUCTION_URL`, else `https://yxtay.vercel.app/` |
   | Vercel, preview | `$VERCEL_BRANCH_URL`, else `$VERCEL_URL` |
 
   Stable domains belong to the main branch only: a preview build advertises its own deployment
-  URL, so linking there never lands on another branch's site. `HUGO_BASEURL` overrides everything
-  (Hugo's own variable; a `-b` flag beats it).
+  URL, so linking there never lands on another branch's site. `VERCEL_URL` and `CF_PAGES_URL` are
+  per-deployment (a commit hash / deployment host), so they are used on previews and never on
+  main; Cloudflare publishes no stable-domain variable, so `yxtay.pages.dev` is hardcoded.
+  `HUGO_BASEURL` overrides everything (Hugo's own variable; a `-b` flag beats it).
   Do not enable `relativeURLs`: it rewrites `href`/`src` after rendering but leaves `canonical`,
   `og:url`, the sitemap and RSS absolute, so it neither fixes previews nor changes SEO metadata.
 - `pages.yml` builds every PR to `main` and publishes nothing from it; the Vercel bot comments the

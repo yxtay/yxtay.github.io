@@ -73,16 +73,16 @@ The alternative is to accept the crash loop as a stop sign, delete the volume, a
 
 19's own compatibility changes bite a self-hosted container in ways the path change does not, from [the 19.0 release notes, E.1.2](https://www.postgresql.org/docs/release/19.0/#RELEASE-19-MIGRATION):
 
-- `standard_conforming_strings` is forced on. Dumps made by a pre-19 `pg_dump` *with it set to `off`* will not load into 19; re-dump with the 19 client, or with the setting on. This is a dump problem, not a `pg_upgrade` one.
+- `standard_conforming_strings` is forced on. Dumps made by a pre-19 `pg_dump` *with it set to `off`* will not load into 19; re-dump with the 19 client, or with the setting on. A dump problem, not a `pg_upgrade` one.
 - The `btree_gist` opclasses for `inet` and `cidr` are broken — they can exclude rows that should be returned — and `pg_upgrade` refuses a cluster that indexes with them. The default opclass for those types moved to GiST; the opclasses were not removed. This one blocks the upgrade outright.
 - `io_workers` is removed as a server variable, replaced by four new ones, so a `postgresql.conf` carrying it will not start.
-- `max_locks_per_transaction` default goes 64 → 128 because lock allocation changed; a config that *pinned* 64 now holds half the capacity it used to.
+- `max_locks_per_transaction` default goes 64 → 128 because lock allocation changed, so a config that *pinned* 64 holds half the capacity it used to.
 
 All four are cheap to check and expensive to discover mid-cutover.
 
 ## What goes wrong instead
 
-The usual fix is to pin `PGDATA` to a stable path so the image stops looking. It comes in three shapes, and only one is harmless — and that one is harmless only because it is not really an override. All three measured on an 18 volume with a table in it, with the start-up output you would see.
+The usual fix is to pin `PGDATA` to a stable path so the image stops looking. It comes in three shapes, and only one is harmless — and only because it is not really an override. All three measured on an 18 volume with a table in it.
 
 | `PGDATA` set to | Output on start | What is really happening |
 |---|---|---|
@@ -90,9 +90,9 @@ The usual fix is to pin `PGDATA` to a stable path so the image stops looking. It
 | `/var/lib/postgresql/18/docker` (the old cluster) | `Database directory appears to contain a database; Skipping initialization`, then `FATAL: database files are incompatible with server`, exit 1 | The cluster "exists", so the guard is never reached and the server is the backstop. |
 | `/var/lib/postgresql/data`, or any path of your own | `initdb` output, then `database system is ready to accept connections`, **no error** | No cluster exists there, so one is initialised and the entrypoint never looks around. |
 
-The third is the one to fear, because nothing fails. Measured, the volume afterwards held `18/` (version 18) and `data/` (version 19), and the original table was not in the new cluster. A monitoring check that only asks "is the database up" is green while the application is talking to an empty database. The same shape appears with a custom path: `-e PGDATA=/var/lib/postgresql/pgdata` on an 18 volume also skipped the guard and initialised fresh, with the 18 cluster untouched.
+The third is the one to fear, because nothing fails. Measured, the volume afterwards held `18/` (version 18) and `data/` (version 19), and the original table was not in the new cluster. A monitoring check that only asks "is the database up" is green while the application talks to an empty database. A custom path does the same: `-e PGDATA=/var/lib/postgresql/pgdata` skipped the guard and initialised fresh, with the 18 cluster untouched.
 
-A fourth outcome is different in kind: exit 1 with `there appears to be PostgreSQL data in: /var/lib/postgresql/data (unused mount/volume)` means an empty volume is still mounted at the pre-18 path — the old path is a mount, not data.
+A fourth outcome differs in kind: exit 1 with `there appears to be PostgreSQL data in: /var/lib/postgresql/data (unused mount/volume)` means an empty volume is still mounted at the pre-18 path — the old path is a mount, not data.
 
 So the override trades a message that names the problem for a failure that does not. The mechanism is [#why-it-happens](#why-it-happens).
 

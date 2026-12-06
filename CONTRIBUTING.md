@@ -95,7 +95,8 @@ mechanism behind a default — things a practitioner can act on.
 - **No survey without a verdict.** A comparison ends with a pick and the criterion that
   decided it, or it is a link list.
 - **Code is runnable.** Every snippet either runs as shown or is marked `# elided`.
-- **1,200–2,500 words** unless the subject genuinely needs more. Length is not depth.
+- **Under 2,000 words, and shorter is preferred.** Length is not depth. Over 2,000 is a
+  signal to cut, not to add a section; if a post lands well under it, leave it there.
 
 ## Hard limits
 

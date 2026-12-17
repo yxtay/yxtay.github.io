@@ -11,7 +11,7 @@ Checked against firecrawl-local 0.1.1 and fastcrw 0.55.0 on 2026-12-17.
 
 ## The 50-URL run: parity in aggregate, no winner per page
 
-I sampled 50 URLs, one per host, from public pages cited in my research notes, and ran each through both backends once: markdown only, concurrency 3, 30-second per-request timeout, `FIRECRAWL_CLOUD=off` for the local pass. The corpus is [published as a list](/blog/firecrawl-local-50-urls.txt) and every metric is in the [per-URL results table](/blog/firecrawl-local-50-urls-results.csv). Local ran the official 0.1.1 build with its bundled Chromium; fastcrw was the stock 0.55.0 container with its Chrome and Lightpanda sidecars. The two passes ran one after the other, not interleaved.
+I sampled 50 URLs, one per host, from public pages cited in my research notes, and ran each through both backends once: markdown only, concurrency 3, 30-second per-request timeout, `FIRECRAWL_CLOUD=off` for the local pass. The corpus is [published as a list](/blog/firecrawl-local-50-urls.txt), every metric is in the [per-URL results table](/blog/firecrawl-local-50-urls-results.csv), and the [measurement script](/blog/firecrawl-local-50-urls-measure.py) is published with it. Local ran the official 0.1.1 build with its bundled Chromium; fastcrw was the stock 0.55.0 container with its Chrome and Lightpanda sidecars. The two passes ran one after the other, not interleaved.
 
 | metric | firecrawl-local 0.1.1 | fastcrw 0.55.0 |
 |---|---|---|
